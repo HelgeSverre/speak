@@ -715,8 +715,8 @@ pub fn compile(chunk: &Chunk, voice: &Voice) -> Vec<Frame> {
         f.f0 *= 1.0 - amp::FRY_F0_DROP * fry_x;
 
         // Step 4: voice.
-        for k in 0..4 {
-            f.f[k] *= voice.formant_scale;
+        for formant in &mut f.f {
+            *formant *= voice.formant_scale;
         }
         clamp_formants(&mut f, voice.formant_scale);
         if voice.whisper {
